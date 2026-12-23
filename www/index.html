@@ -3,93 +3,178 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#061614" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Thanaweya Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <title>Thanaweya Plus — Royal Edition</title>
   <style>
     :root{
-      --bg:#f4f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569;
-      --accent:#1d4ed8; --accent-text:#ffffff; --border:#e2e8f0; --soft:#eef2ff;
-      --toast-bg:#0f172a; --toast-text:#f8fafc;
+      --bg:#f4f7fb; --bg-glow:radial-gradient(900px 420px at 85% -10%, rgba(29,78,216,.14), transparent 60%), radial-gradient(700px 380px at 10% 10%, rgba(14,165,233,.12), transparent 55%);
+      --card:rgba(255,255,255,.88); --text:#0f172a; --muted:#475569;
+      --accent:#1d4ed8; --accent-2:#0ea5e9; --accent-text:#ffffff;
+      --border:rgba(15,23,42,.10); --gold-line:rgba(29,78,216,.24); --soft:rgba(238,242,255,.9);
+      --toast-bg:#0f172a; --toast-text:#f8fafc; --shadow:0 18px 44px rgba(15,23,42,.07);
     }
     body.theme-sunset{
-      --bg:#fff7ed; --card:#ffffff; --text:#431407; --muted:#9a3412;
-      --accent:#ea580c; --accent-text:#ffffff; --border:#fed7aa; --soft:#ffedd5;
+      --bg:#fff7ed; --bg-glow:radial-gradient(900px 420px at 85% -10%, rgba(234,88,12,.18), transparent 60%), radial-gradient(700px 380px at 10% 10%, rgba(245,158,11,.16), transparent 55%);
+      --card:rgba(255,255,255,.9); --text:#431407; --muted:#9a3412;
+      --accent:#ea580c; --accent-2:#f59e0b; --accent-text:#ffffff;
+      --border:rgba(154,52,18,.14); --gold-line:rgba(234,88,12,.32); --soft:rgba(255,237,213,.92);
+      --shadow:0 18px 44px rgba(154,52,18,.09);
     }
     body.theme-night{
-      --bg:#090b10; --card:#121622; --text:#f8fafc; --muted:#eab308;
-      --accent:#eab308; --accent-text:#090b10; --border:#2a3142; --soft:#1b2234;
+      --bg:#080a10; --bg-glow:radial-gradient(900px 450px at 80% -15%, rgba(234,179,8,.16), transparent 60%), radial-gradient(700px 400px at 15% 15%, rgba(56,189,248,.10), transparent 55%);
+      --card:rgba(18,22,34,.86); --text:#f8fafc; --muted:#cbd5e1;
+      --accent:#eab308; --accent-2:#fde047; --accent-text:#090b10;
+      --border:rgba(255,255,255,.09); --gold-line:rgba(234,179,8,.38); --soft:rgba(27,34,52,.88);
+      --toast-bg:#eab308; --toast-text:#090b10; --shadow:0 22px 54px rgba(0,0,0,.45);
     }
     body.theme-royal{
-      --bg:#061614; --card:#0d2420; --text:#ecfdf5; --muted:#d4af37;
-      --accent:#d4af37; --accent-text:#061614; --border:#1f4d44; --soft:#12332d;
-      --toast-bg:#d4af37; --toast-text:#061614;
+      --bg:#051311; --bg-glow:radial-gradient(950px 480px at 82% -15%, rgba(212,175,55,.22), transparent 60%), radial-gradient(750px 420px at 12% 10%, rgba(16,185,129,.16), transparent 58%);
+      --card:rgba(11,34,30,.82); --text:#f3fbf8; --muted:#b7d4c9;
+      --accent:#d4af37; --accent-2:#f5df8a; --accent-text:#061614;
+      --border:rgba(212,175,55,.22); --gold-line:rgba(245,223,138,.55); --soft:rgba(18,52,46,.82);
+      --toast-bg:linear-gradient(135deg,#d4af37,#f5df8a); --toast-text:#061614; --shadow:0 24px 60px rgba(0,0,0,.55);
     }
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;transition:background .35s,color .35s}
-    .wrap{max-width:800px;margin:0 auto;display:grid;gap:14px}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+    body{
+      margin:0; min-height:100vh; background:var(--bg); background-image:var(--bg-glow);
+      background-attachment:fixed; color:var(--text);
+      font-family:'Cairo',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      padding:18px 14px 96px; transition:background .4s,color .35s;
+    }
+    .wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+    .card{
+      position:relative; background:var(--card); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      border:1px solid var(--border); border-radius:22px; padding:18px; box-shadow:var(--shadow); overflow:hidden;
+    }
+    .card::before{
+      content:""; position:absolute; inset:0 0 auto 0; height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold-line),transparent); pointer-events:none;
+    }
+    .hero{
+      background:linear-gradient(135deg, rgba(212,175,55,.12), transparent 55%), var(--card);
+      border-color:var(--gold-line);
+    }
     .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-    .stat{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:10px;text-align:center}
-    .stat strong{display:block;font-size:18px}
-    h1,h2,h3{margin:0}
-    .sub{color:var(--muted);font-size:13px;line-height:1.6}
-    button,input,textarea{border-radius:12px;border:1px solid var(--border);padding:10px 12px;font-size:14px;background:var(--card);color:var(--text)}
-    button.primary{background:var(--accent);color:var(--accent-text);border:none;font-weight:700;cursor:pointer}
-    button.ghost{cursor:pointer}
-    .badge{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--text);font-weight:700}
-    .bar{height:10px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:8px}
-    .bar>span{display:block;height:100%;background:var(--accent);width:0%;transition:width .25s}
-    .timer{font-size:34px;font-weight:900;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
-    .task,.prayer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-top:8px}
-    .task.done,.prayer.done{opacity:.65}
-    .task label,.prayer label{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
-    .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px}
-    .app-btn{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:14px;border:1px solid var(--border);background:var(--soft);cursor:pointer;font-weight:700}
-    .splash{position:fixed;inset:0;background:radial-gradient(circle at top,#1e293b,#090b10);color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;text-align:center}
+    .brand-title{font-size:26px;font-weight:900;letter-spacing:-.3px;margin:0;display:flex;align-items:center;gap:10px}
+    .crown{
+      display:inline-grid; place-items:center; width:38px; height:38px; border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--accent-text); font-size:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+    }
+    .sub{color:var(--muted);font-size:13px;line-height:1.65}
+    .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .pill{
+      padding:6px 12px; border-radius:999px; font-size:12px; font-weight:800;
+      border:1px solid var(--gold-line); background:var(--soft); color:var(--text); cursor:pointer; transition:.2s;
+    }
+    .pill.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--accent-text);border-color:transparent}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+    .stat{
+      background:var(--soft); border:1px solid var(--border); border-radius:16px; padding:12px; text-align:center;
+    }
+    .stat strong{display:block;font-size:20px;font-weight:900;color:var(--accent)}
+    .countdown-box{
+      margin-top:12px; padding:12px 14px; border-radius:16px;
+      border:1px dashed var(--gold-line); background:rgba(255,255,255,.03);
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    }
+    button,input,textarea{
+      border-radius:13px; border:1px solid var(--border); padding:10px 13px; font-size:14px;
+      font-family:inherit; background:var(--soft); color:var(--text); outline:none;
+    }
+    button{cursor:pointer;font-weight:800;transition:transform .14s,opacity .2s}
+    button:active{transform:scale(.97)}
+    button.primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--accent-text);
+      border:none; box-shadow:0 10px 24px rgba(0,0,0,.16);
+    }
+    .badge{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--border);font-weight:800}
+    .bar{height:11px;background:rgba(148,163,184,.22);border-radius:999px;overflow:hidden;margin-top:10px}
+    .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width .35s}
+    .timer{font-size:40px;font-weight:900;text-align:center;margin:12px 0;font-variant-numeric:tabular-nums;letter-spacing:1px}
+    .task,.prayer{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:11px 14px;border:1px solid var(--border);border-radius:15px;margin-top:8px;background:rgba(255,255,255,.02);
+    }
+    .task.done,.prayer.done{opacity:.62;text-decoration:line-through}
+    .task label,.prayer label{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer;font-weight:700}
+    .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin-top:10px}
+    .app-btn{
+      display:flex;justify-content:space-between;align-items:center;padding:13px 14px;
+      border-radius:16px;border:1px solid var(--border);background:var(--soft);font-weight:800;
+    }
+    .quote-banner{
+      margin-top:10px; padding:11px 14px; border-radius:15px;
+      border-right:4px solid var(--accent); background:var(--soft); font-size:13px; font-weight:700;
+    }
+    .splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 15%,#143d36,#05090a 72%);color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;text-align:center}
     .splash.hide{display:none}
-    .splash-box{max-width:460px;background:rgba(255,255,255,.06);border:1px solid rgba(234,179,8,.45);border-radius:24px;padding:28px}
-    .dua{font-size:24px;font-weight:900;color:#fde047;line-height:1.6;margin:12px 0}
-    .toast{position:fixed;bottom:18px;left:16px;right:16px;max-width:680px;margin:0 auto;background:var(--toast-bg);color:var(--toast-text);border:1px solid var(--border);border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.28);z-index:120;display:none;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
-    .toast.show{display:flex}
-    .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
+    .splash-box{max-width:480px;background:rgba(11,34,30,.72);backdrop-filter:blur(16px);border:1px solid rgba(212,175,55,.55);border-radius:28px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+    .dua{font-size:25px;font-weight:900;background:linear-gradient(135deg,#fde047,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.65;margin:12px 0}
+    .toast{
+      position:fixed;bottom:16px;left:14px;right:14px;max-width:740px;margin:0 auto;
+      background:var(--toast-bg);color:var(--toast-text);border:1px solid var(--gold-line);
+      border-radius:18px;padding:14px 16px;box-shadow:0 18px 42px rgba(0,0,0,.35);
+      z-index:120;display:none;align-items:center;justify-content:space-between;gap:12px;font-weight:800;
+    }
+    .toast.show{display:flex;animation:pop .28s ease}
+    @keyframes pop{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
     .modal.open{display:flex}
-    .modal-box{max-width:480px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;text-align:center}
-    a{color:var(--accent);font-weight:700;text-decoration:none}
-    @media (max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .modal-box{max-width:500px;width:100%;background:var(--card);border:1px solid var(--gold-line);border-radius:22px;padding:22px;text-align:center}
+    a{color:var(--accent);font-weight:800;text-decoration:none}
+    @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-title{font-size:22px}}
   </style>
 </head>
 <body>
   <div class="splash" id="splash">
     <div class="splash-box">
-      <div class="badge">Thanaweya Plus</div>
+      <div class="badge" style="border-color:rgba(212,175,55,.45);color:#f5df8a">THANAWEYA PLUS • ROYAL EDITION</div>
       <div class="dua">يارب إبراهيم ينجح في الثانوية ويجيب 95٪</div>
-      <p class="sub" style="color:#cbd5e1">المطور: 𝑬𝒏𝒈. 𝑰𝒃𝒓𝒂𝒉𝒊𝒎 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅</p>
-      <button class="primary" onclick="closeSplash()" style="width:100%;margin-top:10px">ابدأ المذاكرة الآن</button>
+      <p class="sub" style="color:#d1fae5">المطور: <strong>𝑬𝒏𝒈. 𝑰𝒃𝒓𝒂𝒉𝒊𝒎 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅</strong></p>
+      <button class="primary" onclick="closeSplash()" style="width:100%;margin-top:12px;padding:13px">دخول المعسكر الملكي</button>
     </div>
   </div>
 
   <div class="wrap">
-    <div class="card">
+    <div class="card hero">
       <div class="row">
         <div>
-          <h1>Thanaweya Plus</h1>
-          <div class="sub">المطور: <strong>𝑬𝒏𝒈. 𝑰𝒃𝒓𝒂𝒉𝒊𝒎 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅</strong> — <a href="https://vm.tiktok.com/ZS95W5buYmGAF-pkZ6n/" target="_blank" rel="noopener">صفحة TikTok</a></div>
+          <h1 class="brand-title"><span class="crown">♛</span> Thanaweya Plus</h1>
+          <div class="sub">المطور: <strong>𝑬𝒏𝒈. 𝑰𝒃𝒓𝒂𝒉𝒊𝒎 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅</strong> — <a href="https://vm.tiktok.com/ZS95W5buYmGAF-pkZ6n/" target="_blank" rel="noopener">TikTok الرسمي</a></div>
         </div>
-        <div class="row">
-          <span class="badge" id="autoThemeBadge">ثيم تلقائي</span>
-          <button class="ghost" onclick="cycleRoyalMode()">ثيم زمردي ملكي</button>
-          <button class="primary" onclick="checkLiveUpdate(true)">تحديث التطبيق</button>
-        </div>
+        <button class="primary" onclick="checkLiveUpdate(true)">تحديث فوري</button>
       </div>
+
+      <div class="pill-row">
+        <button class="pill" id="p-auto" onclick="setThemeMode('auto')">تلقائي (نهار/غروب/ليل)</button>
+        <button class="pill" id="p-royal" onclick="setThemeMode('royal')">زمردي ملكي ♛</button>
+        <button class="pill" id="p-night" onclick="setThemeMode('night')">ليلي ذهبي</button>
+        <button class="pill" id="p-sunset" onclick="setThemeMode('sunset')">غروب دافئ</button>
+      </div>
+
       <div class="stats">
         <div class="stat"><span class="sub">النقاط (XP)</span><strong id="xpVal">0</strong></div>
         <div class="stat"><span class="sub">المستوى</span><strong id="lvlVal">1</strong></div>
         <div class="stat"><span class="sub">السلسلة</span><strong id="streakVal">1 يوم</strong></div>
         <div class="stat"><span class="sub">مخالفات الخروج</span><strong id="awayVal">0</strong></div>
       </div>
-      <div class="sub" id="updateStatus" style="margin-top:8px">جاهز — التحديث يجلب أحدث نسخة من GitHub بدون إعادة تثبيت APK.</div>
+
+      <div class="countdown-box">
+        <div>
+          <strong id="examDaysText">متبقي على الامتحان: -- يوم</strong>
+          <div class="sub" id="updateStatus">جاهز — التحديث يجلب أحدث نسخة من GitHub مباشرة.</div>
+        </div>
+        <div class="row">
+          <input id="examDateInput" type="date" onchange="updateExamDate(this.value)" />
+        </div>
+      </div>
+
+      <div class="quote-banner" id="liveTipBanner">نصيحة الدقيقة: يارب إبراهيم ينجح في الثانوية ويجيب 95٪ — ابدأ بأول مهمة.</div>
     </div>
 
     <div class="card">
@@ -100,9 +185,9 @@
       <div class="row" style="margin-top:10px">
         <input id="hoursInput" type="number" min="0.5" max="876000" step="0.5" value="2" style="width:110px" />
         <button class="primary" onclick="startCamp()">بدء</button>
-        <button class="ghost" onclick="pauseCamp()">إيقاف مؤقت</button>
-        <button class="ghost" onclick="setPomodoro()">بومودورو 50د</button>
-        <button class="ghost" onclick="resetCamp()">تصفير</button>
+        <button onclick="pauseCamp()">إيقاف مؤقت</button>
+        <button onclick="setPomodoro()">بومودورو 50د</button>
+        <button onclick="resetCamp()">تصفير</button>
       </div>
       <div class="timer" id="timer">02:00:00</div>
     </div>
@@ -118,11 +203,11 @@
         <button class="primary" onclick="addTask()">إضافة</button>
       </div>
       <div class="row" style="margin-top:8px">
-        <button class="ghost" onclick="quickPack('كيمياء')">+ كيمياء</button>
-        <button class="ghost" onclick="quickPack('نحو')">+ نحو</button>
-        <button class="ghost" onclick="quickPack('إنجليزي')">+ إنجليزي</button>
-        <button class="ghost" onclick="quickPack('فيزياء')">+ فيزياء</button>
-        <button class="ghost" onclick="openCatchUp()">لمّ المتراكم</button>
+        <button onclick="quickPack('كيمياء')">+ كيمياء</button>
+        <button onclick="quickPack('نحو')">+ نحو</button>
+        <button onclick="quickPack('إنجليزي')">+ إنجليزي</button>
+        <button onclick="quickPack('فيزياء')">+ فيزياء</button>
+        <button onclick="openCatchUp()">لمّ المتراكم</button>
       </div>
       <div id="tasksList"></div>
     </div>
@@ -133,7 +218,7 @@
         <span class="badge" id="lockBadge">مقفول</span>
       </div>
       <div class="sub" style="margin-top:6px">
-        قفل التطبيقات الخارجية بالكامل على أندرويد/آيفون غير متاح لمتصفح الويب؛ هنا نحظر الفتح داخل التطبيق، نسجل المحاولات، ونرصد أي خروج مفاجئ أثناء المذاكرة.
+        حظر التطبيقات الخارجية بالكامل من شاشة النظام غير متاح لمتصفح الويب؛ هنا نمنع الفتح داخل التطبيق، نسجل المحاولات، ونرصد أي خروج أثناء المعسكر.
       </div>
       <div class="apps" id="appsGrid"></div>
     </div>
@@ -148,11 +233,11 @@
 
     <div class="card">
       <div class="row">
-        <strong>مشاركة ونسخ احتياطي</strong>
+        <strong>كارت الإنجاز والنسخ الاحتياطي</strong>
         <div class="row">
-          <button class="primary" onclick="shareSummary()">مشاركة ملخص اليوم</button>
-          <button class="ghost" onclick="exportBackup()">تصدير نسخة</button>
-          <button class="ghost" onclick="openImport()">استيراد</button>
+          <button class="primary" onclick="shareSummary()">مشاركة / نسخ الكارت</button>
+          <button onclick="exportBackup()">تصدير JSON</button>
+          <button onclick="openImport()">استيراد</button>
         </div>
       </div>
     </div>
@@ -160,7 +245,7 @@
 
   <div class="toast" id="toast">
     <span id="toastText"></span>
-    <button class="ghost" onclick="hideToast()">إغلاق</button>
+    <button onclick="hideToast()">إغلاق</button>
   </div>
 
   <div class="modal" id="modal" onclick="if(event.target.id==='modal')hideModal()">
@@ -169,7 +254,7 @@
       <p id="modalMsg" class="sub"></p>
       <textarea id="modalArea" rows="5" style="width:100%;display:none;margin:10px 0"></textarea>
       <div class="row" style="justify-content:center;margin-top:10px">
-        <button class="primary" id="modalActionBtn" onclick="hideModal()">حسناً</button>
+        <button class="primary" onclick="hideModal()">حسناً</button>
       </div>
     </div>
   </div>
@@ -202,33 +287,54 @@
       {id:2, text:'مذاكرة الدرس الأول في النحو 📚', done:false},
       {id:3, text:'مذاكرة درس كيمياء 🧪', done:false}
     ];
-    const todayKey = new Date().toISOString().slice(0,10);
-    const state = JSON.parse(localStorage.getItem('thanaweya_v4') || 'null') || {
-      remainingSec:7200, running:false, royal:false, tasks:DEFAULT_TASKS, prayers:{}, attempts:{}, awayCount:0, xp:0, streak:1, lastDay:todayKey
+    const defaultExam = new Date(Date.now() + 180*86400000).toISOString().slice(0,10);
+    const state = JSON.parse(localStorage.getItem('thanaweya_v5') || 'null') || {
+      remainingSec:7200, running:false, themeMode:'royal', examDate:defaultExam,
+      tasks:DEFAULT_TASKS, prayers:{}, attempts:{}, awayCount:0, xp:0, streak:1
     };
     let timerId = null, toastTimer = null, modalCallback = null, tipIdx = 0;
 
-    function save(){ localStorage.setItem('thanaweya_v4', JSON.stringify(state)); }
+    function save(){ localStorage.setItem('thanaweya_v5', JSON.stringify(state)); }
     function closeSplash(){ document.getElementById('splash').classList.add('hide'); }
 
-    function applyAutoTheme(){
-      document.body.classList.remove('theme-sunset','theme-night','theme-royal');
-      if(state.royal){
-        document.body.classList.add('theme-royal');
-        document.getElementById('autoThemeBadge').textContent = 'زمردي ملكي';
-        return;
-      }
-      const h = new Date().getHours();
-      let label = 'نهاري تلقائي';
-      if(h >= 17 && h < 20){ document.body.classList.add('theme-sunset'); label = 'غروب تلقائي'; }
-      else if(h >= 20 || h < 5){ document.body.classList.add('theme-night'); label = 'ليلي تلقائي'; }
-      document.getElementById('autoThemeBadge').textContent = label;
+    function setThemeMode(mode){
+      state.themeMode = mode;
+      applyTheme(); save();
     }
-    function cycleRoyalMode(){ state.royal = !state.royal; applyAutoTheme(); save(); }
+    function applyTheme(){
+      document.body.classList.remove('theme-sunset','theme-night','theme-royal');
+      let effective = state.themeMode || 'auto';
+      if(effective === 'auto'){
+        const h = new Date().getHours();
+        effective = (h >= 17 && h < 20) ? 'sunset' : ((h >= 20 || h < 5) ? 'night' : 'day');
+      }
+      if(effective === 'royal') document.body.classList.add('theme-royal');
+      else if(effective === 'night') document.body.classList.add('theme-night');
+      else if(effective === 'sunset') document.body.classList.add('theme-sunset');
+
+      ['auto','royal','night','sunset'].forEach(k=>{
+        const el = document.getElementById('p-'+k);
+        if(el) el.classList.toggle('active', state.themeMode === k);
+      });
+    }
+
+    function updateExamDate(val){
+      if(!val) return;
+      state.examDate = val; save(); renderExamCountdown();
+    }
+    function renderExamCountdown(){
+      const inp = document.getElementById('examDateInput');
+      if(state.examDate) inp.value = state.examDate;
+      const diff = Math.ceil((new Date(state.examDate + 'T00:00:00') - new Date()) / 86400000);
+      document.getElementById('examDaysText').textContent = diff > 0
+        ? `متبقي على الامتحان: ${diff} يوم`
+        : 'موعد الامتحان حان — ثبات وتركيز!';
+    }
 
     function showToast(msg){
       const el = document.getElementById('toast');
       document.getElementById('toastText').textContent = msg;
+      document.getElementById('liveTipBanner').textContent = 'نصيحة الدقيقة: ' + msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(hideToast, 18000);
@@ -327,17 +433,18 @@
         val.split('\n').map(s=>s.trim()).filter(Boolean).forEach(line=>addTask('متراكم: ' + line));
       });
     }
-    function exportBackup(){ showModal('تصدير نسخة احتياطية', 'انسخ الكود واحتفظ به:', JSON.stringify(state)); }
+    function exportBackup(){ showModal('تصدير JSON', 'انسخ الكود واحتفظ به:', JSON.stringify(state)); }
     function openImport(){
-      showModal('استيراد نسخة احتياطية', 'الصق نسخة JSON هنا:', '', val=>{
-        try{ const parsed = JSON.parse(val); if(Array.isArray(parsed.tasks)){ Object.assign(state, parsed); save(); renderAll(); renderPrayers(); renderStats(); renderTimer(); applyAutoTheme(); } }catch(e){}
+      showModal('استيراد JSON', 'الصق النسخة هنا:', '', val=>{
+        try{ const parsed = JSON.parse(val); if(Array.isArray(parsed.tasks)){ Object.assign(state, parsed); save(); renderAll(); renderPrayers(); renderStats(); renderTimer(); renderExamCountdown(); applyTheme(); } }catch(e){}
       });
     }
     function shareSummary(){
       const done = state.tasks.filter(t=>t.done).length;
-      const txt = `Thanaweya Plus — إنجازي: ${done}/${state.tasks.length} | XP: ${state.xp} | Streak: ${state.streak} يوم\nيارب إبراهيم ينجح في الثانوية ويجيب 95٪`;
+      const txt = `♛ Thanaweya Plus — إنجازي: ${done}/${state.tasks.length} | XP: ${state.xp} | Streak: ${state.streak} يوم\nيارب إبراهيم ينجح في الثانوية ويجيب 95٪`;
       if(navigator.share) navigator.share({title:'Thanaweya Plus', text:txt}).catch(()=>{});
-      else showModal('ملخص اليوم', txt);
+      else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast('تم نسخ كارت الإنجاز!'));
+      else showModal('كارت الإنجاز', txt);
     }
 
     function renderAll(){
@@ -346,7 +453,7 @@
       state.tasks.forEach(t=>{
         const el = document.createElement('div');
         el.className = 'task' + (t.done?' done':'');
-        el.innerHTML = `<label><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"/><span>${t.text}</span></label><button class="ghost" onclick="delTask(${t.id})">حذف</button>`;
+        el.innerHTML = `<label><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"/><span>${t.text}</span></label><button onclick="delTask(${t.id})">حذف</button>`;
         list.appendChild(el);
       });
       const done = state.tasks.filter(t=>t.done).length;
@@ -384,10 +491,10 @@
         const res = await fetch(`${RAW_URL}?t=${Date.now()}`, {cache:'no-store'});
         if(!res.ok) throw new Error('HTTP ' + res.status);
         const remoteHtml = await res.text();
-        if(remoteHtml.includes('theme-royal') && remoteHtml.length !== document.documentElement.outerHTML.length){
+        if(remoteHtml.includes('ROYAL EDITION') && remoteHtml.length !== document.documentElement.outerHTML.length){
           document.open(); document.write(remoteHtml); document.close();
         } else {
-          st.textContent = manual ? 'التطبيق على أحدث نسخة متاحة.' : st.textContent;
+          st.textContent = manual ? 'التطبيق على أحدث نسخة ملكية.' : st.textContent;
         }
       }catch(e){ st.textContent = 'تعذر التحقق من التحديث الآن.'; }
     }
@@ -400,13 +507,10 @@
       }
     });
 
-    applyAutoTheme();
-    setInterval(applyAutoTheme, 60000);
-    setInterval(()=>{
-      showToast(MOTIVATIONS[tipIdx % MOTIVATIONS.length]);
-      tipIdx++;
-    }, 60000);
-    renderTimer(); renderAll(); renderPrayers(); renderStats();
+    applyTheme();
+    setInterval(()=>{ if(state.themeMode === 'auto') applyTheme(); }, 60000);
+    setInterval(()=>{ showToast(MOTIVATIONS[tipIdx % MOTIVATIONS.length]); tipIdx++; }, 60000);
+    renderExamCountdown(); renderTimer(); renderAll(); renderPrayers(); renderStats();
     if(state.running) startCamp();
   </script>
 </body>
