@@ -23,15 +23,17 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Init Capacitor if needed
+      - name: Prepare Capacitor & Android
         run: |
+          set -e
+          mkdir -p www
+          if [ ! -f www/index.html ]; then
+            echo "<h1>Thanaweya Plus</h1>" > www/index.html
+          fi
           if [ ! -f package.json ]; then
             npm init -y
-            npm install @capacitor/core @capacitor/cli
           fi
+          npm install --no-save @capacitor/core @capacitor/cli
           if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
             npx cap init "Thanaweya Plus" "com.thanaweya.plus" --web-dir=www
           fi
@@ -42,12 +44,15 @@ jobs:
 
       - name: Build Debug APK
         run: |
+          set -e
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Thanaweya-Plus-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: ignore
