@@ -23,26 +23,32 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Build APK
+      - name: Build APK cleanly
         run: |
-          set -e
-          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
-          export ANDROID_SDK_ROOT=$ANDROID_HOME
-          mkdir -p www
-          [ -f www/index.html ] || echo "<h1>Thanaweya Plus</h1>" > www/index.html
-          npm init -y >/dev/null 2>&1 || true
-          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          printf '{"appId":"com.thanaweya.plus","appName":"Thanaweya Plus","webDir":"www"}\n' > capacitor.config.json
-          rm -rf android
-          npx cap add android
-          npx cap sync android
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          find . -name "*.apk" -exec cp {} ../Thanaweya-Plus.apk \;
+          set -o pipefail
+          mkdir -p apk_build/www
+          cp -r www/* apk_build/www/ 2>/dev/null || echo "<h1>Thanaweya Plus</h1>" > apk_build/www/index.html
+          {
+            cd apk_build
+            npm init -y
+            npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+            printf '{"appId":"com.thanaweya.plus","appName":"Thanaweya Plus","webDir":"www"}\n' > capacitor.config.json
+            npx cap add android
+            npx cap sync android
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          } 2>&1 | tee build.log
+          find apk_build -name "*.apk" -exec cp {} Thanaweya-Plus.apk \;
+          cp apk_build/build.log build.log 2>/dev/null || true
+          test -f Thanaweya-Plus.apk
 
-      - name: Upload APK
+      - name: Upload APK or Log
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Thanaweya-Plus-APK
-          path: Thanaweya-Plus.apk
+          path: |
+            Thanaweya-Plus.apk
+            build.log
+          if-no-files-found: ignore
