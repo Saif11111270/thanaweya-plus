@@ -46,7 +46,7 @@
       font-family:inherit;font-size:14px;border-radius:13px;
       border:1px solid var(--border);background:var(--soft);color:var(--text);padding:10px 12px;
     }
-    button{cursor:pointer;font-weight:800}
+    button{cursor:pointer;font-weight:800;touch-action:manipulation}
     button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--ink);border:none}
     .timer{font-size:40px;font-weight:900;text-align:center;margin:12px 0;font-variant-numeric:tabular-nums}
     .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}
@@ -62,7 +62,7 @@
     }
     .toast.show{display:flex}
     .splash{position:fixed;inset:0;background:rgba(5,10,16,.93);display:flex;align-items:center;justify-content:center;padding:18px;z-index:60}
-    .splash.hide{display:none}
+    .splash.hide{display:none !important}
     .splash-card{max-width:440px;width:100%;background:var(--card);border:1px solid var(--accent);border-radius:24px;padding:26px;text-align:center;display:grid;gap:12px}
     .dua{font-size:22px;font-weight:900;color:var(--accent2);line-height:1.6}
     a{color:var(--accent2);font-weight:800;text-decoration:none}
@@ -75,7 +75,7 @@
       <span class="pill" style="justify-self:center">Thanaweya Plus</span>
       <div class="dua">يارب إبراهيم ينجح في الثانوية ويجيب 95٪</div>
       <p class="muted">المطور: <strong>𝑬𝒏𝒈. 𝑰𝒃𝒓𝒂𝒉𝒊𝒎 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅</strong></p>
-      <button class="primary" id="enterAppBtn">ابدأ الآن</button>
+      <button type="button" class="primary" id="enterAppBtn" onclick="document.getElementById('splash').classList.add('hide')">ابدأ الآن</button>
     </div>
   </div>
 
@@ -89,20 +89,20 @@
         <div class="row">
           <span class="pill" id="userBadge">غير مسجل</span>
           <span class="pill" id="themeLabel">الثيم: أزرق محيطي</span>
-          <button id="toggleAutoThemeBtn">إيقاف التبديل 10ث</button>
-          <button class="primary" id="syncBtn">تحديث</button>
+          <button type="button" id="toggleAutoThemeBtn">إيقاف التبديل 10ث</button>
+          <button type="button" class="primary" id="syncBtn">تحديث</button>
         </div>
       </div>
       <p class="muted" id="tipBox" style="margin-top:10px">رسالة الدقيقة: خلّص مهمة واحدة بس وابدأ.</p>
     </div>
 
     <div class="tabs" id="tabsBar">
-      <button class="tab active" data-tab="home">الرئيسية</button>
-      <button class="tab" data-tab="account">الحساب</button>
-      <button class="tab" data-tab="tasks">المهام</button>
-      <button class="tab" data-tab="camp">المعسكر</button>
-      <button class="tab" data-tab="prayers">الصلوات</button>
-      <button class="tab" data-tab="lock">القفل</button>
+      <button type="button" class="tab active" data-tab="home">الرئيسية</button>
+      <button type="button" class="tab" data-tab="account">الحساب</button>
+      <button type="button" class="tab" data-tab="tasks">المهام</button>
+      <button type="button" class="tab" data-tab="camp">المعسكر</button>
+      <button type="button" class="tab" data-tab="prayers">الصلوات</button>
+      <button type="button" class="tab" data-tab="lock">القفل</button>
     </div>
 
     <section class="panel active" id="panel-home">
@@ -121,8 +121,8 @@
           <p class="muted">انسخ أو شارك إنجازك اليومي بدعاء إبراهيم.</p>
         </div>
         <div class="row">
-          <button class="primary" id="shareBtn">مشاركة</button>
-          <button id="resetAllBtn">تصفير البيانات</button>
+          <button type="button" class="primary" id="shareBtn">مشاركة</button>
+          <button type="button" id="resetAllBtn">تصفير البيانات</button>
         </div>
       </div>
     </section>
@@ -130,18 +130,18 @@
     <section class="panel" id="panel-account">
       <div class="card" style="display:grid;gap:10px">
         <h3>تسجيل الدخول وتنبيهات التحديث بالبريد</h3>
-        <p class="muted">سجّل بريدك ليتم حفظ اشتراك التحديثات؛ إرسال الإيميل التلقائي من المتصفح مباشرة غير مدعوم بدون خادم، لذلك نوفر فتح البريد الجاهز (`mailto`) أو ربط Webhook اختياري.</p>
+        <p class="muted">سجّل بريدك لحفظ اشتراك التحديثات؛ الإرسال التلقائي من المتصفح يحتاج Webhook/Formspree، أو نفتح تطبيق البريد الجاهز.</p>
         <input id="accName" type="text" placeholder="الاسم (مثال: إبراهيم محمد)" />
         <input id="accEmail" type="email" placeholder="البريد الإلكتروني (name@example.com)" />
-        <input id="accWebhook" type="url" placeholder="رابط Webhook / Formspree اختياري للإرسال التلقائي" />
+        <input id="accWebhook" type="url" placeholder="رابط Webhook / Formspree اختياري" />
         <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
           <input id="accNotify" type="checkbox" checked />
           <span>إرسال أي تحديث جديد للتطبيق على البريد</span>
         </label>
         <div class="row">
-          <button class="primary" id="saveAccountBtn">حفظ وتسجيل الدخول</button>
-          <button id="sendTestEmailBtn">إرسال إشعار تحديث الآن</button>
-          <button id="logoutBtn">تسجيل خروج</button>
+          <button type="button" class="primary" id="saveAccountBtn">حفظ وتسجيل الدخول</button>
+          <button type="button" id="sendTestEmailBtn">إرسال إشعار تحديث الآن</button>
+          <button type="button" id="logoutBtn">تسجيل خروج</button>
         </div>
         <p class="muted" id="accountStatus">لم يتم تسجيل الدخول بعد.</p>
       </div>
@@ -151,13 +151,13 @@
       <div class="card">
         <div class="row" style="margin-bottom:10px">
           <input id="newTaskInput" type="text" placeholder="اكتب مهمة جديدة..." style="flex:1" />
-          <button class="primary" id="addTaskBtn">إضافة</button>
+          <button type="button" class="primary" id="addTaskBtn">إضافة</button>
         </div>
         <div class="row">
-          <button class="presetBtn" data-sub="كيمياء">+ كيمياء</button>
-          <button class="presetBtn" data-sub="فيزياء">+ فيزياء</button>
-          <button class="presetBtn" data-sub="نحو">+ نحو</button>
-          <button class="presetBtn" data-sub="إنجليزي">+ إنجليزي</button>
+          <button type="button" class="presetBtn" data-sub="كيمياء">+ كيمياء</button>
+          <button type="button" class="presetBtn" data-sub="فيزياء">+ فيزياء</button>
+          <button type="button" class="presetBtn" data-sub="نحو">+ نحو</button>
+          <button type="button" class="presetBtn" data-sub="إنجليزي">+ إنجليزي</button>
         </div>
         <div id="tasksContainer"></div>
       </div>
@@ -172,10 +172,10 @@
         <div class="timer" id="timerOut">02:00:00</div>
         <div class="row">
           <input id="hoursInp" type="number" min="0.5" step="0.5" value="2" style="width:95px" />
-          <button class="primary" id="startBtn">بدء</button>
-          <button id="pauseBtn">إيقاف</button>
-          <button id="pomoBtn">بومودورو 50د</button>
-          <button id="resetTimerBtn">تصفير</button>
+          <button type="button" class="primary" id="startBtn">بدء</button>
+          <button type="button" id="pauseBtn">إيقاف</button>
+          <button type="button" id="pomoBtn">بومودورو 50د</button>
+          <button type="button" id="resetTimerBtn">تصفير</button>
         </div>
       </div>
     </section>
@@ -198,7 +198,7 @@
 
   <div class="toast" id="toast">
     <span id="toastMsg"></span>
-    <button id="closeToastBtn">إغلاق</button>
+    <button type="button" id="closeToastBtn">إغلاق</button>
   </div>
 
   <script>
@@ -240,7 +240,7 @@
       const cloneDefault = () => JSON.parse(JSON.stringify(DEFAULT_DATA));
       let data = cloneDefault();
       try{
-        const raw = localStorage.getItem('thanaweya_v7');
+        const raw = localStorage.getItem('thanaweya_v8');
         if(raw){
           const parsed = JSON.parse(raw);
           if(parsed && Array.isArray(parsed.tasks)){
@@ -251,7 +251,7 @@
       }catch(e){}
 
       let clockId = null, tipIdx = 0;
-      const save = () => { try{ localStorage.setItem('thanaweya_v7', JSON.stringify(data)); }catch(e){} };
+      const save = () => { try{ localStorage.setItem('thanaweya_v8', JSON.stringify(data)); }catch(e){} };
       const showToast = (msg) => {
         document.getElementById('toastMsg').textContent = msg;
         document.getElementById('tipBox').textContent = 'رسالة الدقيقة: ' + msg;
@@ -277,7 +277,7 @@
         document.getElementById('accNotify').checked = acc.notify !== false;
         document.getElementById('userBadge').textContent = acc.loggedIn && acc.email ? acc.email : 'غير مسجل';
         document.getElementById('accountStatus').textContent = acc.loggedIn && acc.email
-          ? `مسجل باسم ${acc.name || 'طالب'} — التحديثات: ${acc.notify ? 'مفعلة' : 'متوقفة'}`
+          ? 'مسجل باسم ' + (acc.name || 'طالب') + ' — التحديثات: ' + (acc.notify ? 'مفعلة' : 'متوقفة')
           : 'لم يتم تسجيل الدخول بعد.';
       }
 
@@ -311,7 +311,7 @@
           });
           const sp = document.createElement('span'); sp.textContent = t.text;
           lbl.append(cb, sp);
-          const del = document.createElement('button'); del.textContent = 'حذف';
+          const del = document.createElement('button'); del.type = 'button'; del.textContent = 'حذف';
           del.addEventListener('click', ()=>{ data.tasks = data.tasks.filter(x=>x.id!==t.id); save(); render(); });
           row.append(lbl, del); tBox.append(row);
         });
@@ -336,7 +336,7 @@
           const badge = document.createElement('span'); badge.className = 'pill'; badge.textContent = p.time;
           row.append(lbl, badge); pBox.append(row);
         });
-        document.getElementById('prayerCount').textContent = `${pDone} / 5`;
+        document.getElementById('prayerCount').textContent = pDone + ' / 5';
 
         const unlocked = allDone();
         document.getElementById('lockStatus').textContent = unlocked ? 'مفتوح' : 'مقفول';
@@ -346,13 +346,14 @@
           const row = document.createElement('div'); row.className = 'item';
           const sp = document.createElement('span'); sp.style.fontWeight = '700'; sp.textContent = app.name;
           const btn = document.createElement('button');
+          btn.type = 'button';
           btn.className = unlocked ? 'primary' : '';
-          btn.textContent = unlocked ? 'فتح' : `مقفول (${data.attempts[app.id]||0})`;
+          btn.textContent = unlocked ? 'فتح' : 'مقفول (' + (data.attempts[app.id]||0) + ')';
           btn.addEventListener('click', ()=>{
             if(!unlocked){
               data.attempts[app.id] = (data.attempts[app.id]||0) + 1;
               save(); render();
-              showToast(`خلّص كل المهام الأول عشان يفتح ${app.name}.`);
+              showToast('خلّص كل المهام الأول عشان يفتح ' + app.name + '.');
             } else {
               window.open(app.url, '_blank', 'noopener');
             }
@@ -371,89 +372,94 @@
         render(); save();
       }
 
-      document.getElementById('enterAppBtn').addEventListener('click', ()=>document.getElementById('splash').classList.add('hide'));
-      document.getElementById('closeToastBtn').addEventListener('click', ()=>document.getElementById('toast').classList.remove('show'));
-      document.getElementById('toggleAutoThemeBtn').addEventListener('click', ()=>{ data.autoTheme = !data.autoTheme; save(); applyTheme(); });
-      document.getElementById('syncBtn').addEventListener('click', ()=>location.reload());
-      document.getElementById('resetAllBtn').addEventListener('click', ()=>{ localStorage.removeItem('thanaweya_v7'); data = cloneDefault(); render(); showToast('تم التصفير'); });
-      document.getElementById('shareBtn').addEventListener('click', ()=>{
-        const txt = `Thanaweya Plus | XP: ${data.xp} | يارب إبراهيم ينجح في الثانوية ويجيب 95٪`;
-        if(navigator.share) navigator.share({text:txt}).catch(()=>{});
-        else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast('تم نسخ الملخص'));
-        else showToast(txt);
-      });
+      function init(){
+        document.getElementById('enterAppBtn').addEventListener('click', ()=>document.getElementById('splash').classList.add('hide'));
+        document.getElementById('closeToastBtn').addEventListener('click', ()=>document.getElementById('toast').classList.remove('show'));
+        document.getElementById('toggleAutoThemeBtn').addEventListener('click', ()=>{ data.autoTheme = !data.autoTheme; save(); applyTheme(); });
+        document.getElementById('syncBtn').addEventListener('click', ()=>location.reload());
+        document.getElementById('resetAllBtn').addEventListener('click', ()=>{ localStorage.removeItem('thanaweya_v8'); data = cloneDefault(); render(); showToast('تم التصفير'); });
+        document.getElementById('shareBtn').addEventListener('click', ()=>{
+          const txt = 'Thanaweya Plus | XP: ' + data.xp + ' | يارب إبراهيم ينجح في الثانوية ويجيب 95٪';
+          if(navigator.share) navigator.share({text:txt}).catch(()=>{});
+          else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast('تم نسخ الملخص'));
+          else showToast(txt);
+        });
 
-      document.getElementById('saveAccountBtn').addEventListener('click', ()=>{
-        const email = document.getElementById('accEmail').value.trim();
-        if(!email || !email.includes('@')){ showToast('اكتب بريد إلكتروني صحيح.'); return; }
-        data.account = {
-          name: document.getElementById('accName').value.trim(),
-          email,
-          webhook: document.getElementById('accWebhook').value.trim(),
-          notify: document.getElementById('accNotify').checked,
-          loggedIn: true
-        };
-        save(); renderAccount(); showToast('تم تسجيل الدخول وحفظ البريد.');
-      });
+        document.getElementById('saveAccountBtn').addEventListener('click', ()=>{
+          const email = document.getElementById('accEmail').value.trim();
+          if(!email || !email.includes('@')){ showToast('اكتب بريد إلكتروني صحيح.'); return; }
+          data.account = {
+            name: document.getElementById('accName').value.trim(),
+            email,
+            webhook: document.getElementById('accWebhook').value.trim(),
+            notify: document.getElementById('accNotify').checked,
+            loggedIn: true
+          };
+          save(); renderAccount(); showToast('تم تسجيل الدخول وحفظ البريد.');
+        });
 
-      document.getElementById('sendTestEmailBtn').addEventListener('click', async ()=>{
-        const acc = data.account;
-        if(!acc.email){ showToast('سجّل البريد الإلكتروني أولاً.'); return; }
-        const subject = encodeURIComponent('تحديث جديد — Thanaweya Plus');
-        const body = encodeURIComponent(`مرحباً ${acc.name || 'طالب'}،\nتم تفعيل إشعارات تحديثات Thanaweya Plus على بريدك.\nيارب إبراهيم ينجح في الثانوية ويجيب 95٪`);
-        if(acc.webhook){
-          try{
-            await fetch(acc.webhook, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:acc.email,name:acc.name,app:'Thanaweya Plus'})});
-            showToast('تم إرسال إشعار التحديث عبر Webhook.');
-            return;
-          }catch(e){}
-        }
-        window.location.href = `mailto:${acc.email}?subject=${subject}&body=${body}`;
-      });
+        document.getElementById('sendTestEmailBtn').addEventListener('click', async ()=>{
+          const acc = data.account;
+          if(!acc.email){ showToast('سجّل البريد الإلكتروني أولاً.'); return; }
+          const subject = encodeURIComponent('تحديث جديد — Thanaweya Plus');
+          const body = encodeURIComponent('مرحباً ' + (acc.name || 'طالب') + '، تم تفعيل إشعارات التحديثات.');
+          if(acc.webhook){
+            try{
+              await fetch(acc.webhook, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:acc.email,name:acc.name,app:'Thanaweya Plus'})});
+              showToast('تم إرسال إشعار التحديث عبر Webhook.');
+              return;
+            }catch(e){}
+          }
+          window.location.href = 'mailto:' + acc.email + '?subject=' + subject + '&body=' + body;
+        });
 
-      document.getElementById('logoutBtn').addEventListener('click', ()=>{
-        data.account.loggedIn = false;
-        save(); renderAccount(); showToast('تم تسجيل الخروج.');
-      });
+        document.getElementById('logoutBtn').addEventListener('click', ()=>{
+          data.account.loggedIn = false;
+          save(); renderAccount(); showToast('تم تسجيل الخروج.');
+        });
 
-      document.getElementById('addTaskBtn').addEventListener('click', ()=>{
-        const inp = document.getElementById('newTaskInput');
-        if(!inp.value.trim()) return;
-        data.tasks.push({id:Date.now(), text:inp.value.trim(), done:false});
-        inp.value = ''; save(); render();
-      });
-      document.querySelectorAll('.presetBtn').forEach(b=>b.addEventListener('click', ()=>{
-        data.tasks.push({id:Date.now()+Math.random(), text:'مراجعة '+b.dataset.sub, done:false});
-        save(); render();
-      }));
-      document.getElementById('startBtn').addEventListener('click', ()=>{
-        const h = parseFloat(document.getElementById('hoursInp').value);
-        if(data.remaining <= 0 && h > 0) data.remaining = Math.round(h*3600);
-        startClock();
-      });
-      document.getElementById('pauseBtn').addEventListener('click', ()=>{ data.running = false; clearInterval(clockId); save(); render(); });
-      document.getElementById('pomoBtn').addEventListener('click', ()=>{ data.remaining = 3000; startClock(); });
-      document.getElementById('resetTimerBtn').addEventListener('click', ()=>{
-        data.running = false; clearInterval(clockId);
-        data.remaining = Math.round((parseFloat(document.getElementById('hoursInp').value)||2)*3600);
-        save(); render();
-      });
-      document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click', ()=>{
-        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-        tab.classList.add('active');
-        document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
-      }));
+        document.getElementById('addTaskBtn').addEventListener('click', ()=>{
+          const inp = document.getElementById('newTaskInput');
+          if(!inp.value.trim()) return;
+          data.tasks.push({id:Date.now(), text:inp.value.trim(), done:false});
+          inp.value = ''; save(); render();
+        });
+        document.querySelectorAll('.presetBtn').forEach(b=>b.addEventListener('click', ()=>{
+          data.tasks.push({id:Date.now()+Math.random(), text:'مراجعة '+b.dataset.sub, done:false});
+          save(); render();
+        }));
+        document.getElementById('startBtn').addEventListener('click', ()=>{
+          const h = parseFloat(document.getElementById('hoursInp').value);
+          if(data.remaining <= 0 && h > 0) data.remaining = Math.round(h*3600);
+          startClock();
+        });
+        document.getElementById('pauseBtn').addEventListener('click', ()=>{ data.running = false; clearInterval(clockId); save(); render(); });
+        document.getElementById('pomoBtn').addEventListener('click', ()=>{ data.remaining = 3000; startClock(); });
+        document.getElementById('resetTimerBtn').addEventListener('click', ()=>{
+          data.running = false; clearInterval(clockId);
+          data.remaining = Math.round((parseFloat(document.getElementById('hoursInp').value)||2)*3600);
+          save(); render();
+        });
+        document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click', ()=>{
+          document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+          document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+        }));
 
-      setInterval(()=>{
-        if(!data.autoTheme) return;
-        data.themeIdx = (data.themeIdx + 1) % THEMES.length;
-        save(); applyTheme();
-      }, 10000);
-      setInterval(()=>{ showToast(TIPS[tipIdx % TIPS.length]); tipIdx++; }, 60000);
+        setInterval(()=>{
+          if(!data.autoTheme) return;
+          data.themeIdx = (data.themeIdx + 1) % THEMES.length;
+          save(); applyTheme();
+        }, 10000);
+        setInterval(()=>{ showToast(TIPS[tipIdx % TIPS.length]); tipIdx++; }, 60000);
 
-      render();
-      if(data.running) startClock();
+        render();
+        if(data.running) startClock();
+      }
+
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
     })();
   </script>
 </body>
