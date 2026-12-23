@@ -1,0 +1,11 @@
+{
+  "name": "thanaweya-plus",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "serve": "npx --yes serve www"
+  },
+  "dependencies": {
+    "capacitor-assets": "^3.0.0"
+  }
+}
