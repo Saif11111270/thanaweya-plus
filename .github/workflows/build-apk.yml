@@ -32,7 +32,7 @@ jobs:
             cd apk_build
             npm init -y
             npm install --no-save --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-            printf '{"appId":"com.thanaweya.plus","appName":"Thanaweya Plus","webDir":"www"}\n' > capacitor.config.json
+            printf '{"appId":"com.thanaweya.plus.v2","appName":"Thanaweya Plus","webDir":"www"}\n' > capacitor.config.json
             npx cap add android
             npx cap sync android || npx cap sync android
             cd android
