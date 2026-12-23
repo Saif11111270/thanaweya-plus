@@ -23,32 +23,26 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Build APK
         run: |
           set -e
-          set -o pipefail
-          {
-            [ -f package.json ] || npm init -y
-            npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-            printf '{"appId":"com.thanaweya.plus","appName":"Thanaweya Plus","webDir":"www"}\n' > capacitor.config.json
-            rm -rf android
-            npx cap add android
-            npx cap sync android
-            cd android
-            chmod +x gradlew
-            ./gradlew assembleDebug --no-daemon --stacktrace
-            find . -name "*.apk" -exec cp {} ../Thanaweya-Plus.apk \;
-          } 2>&1 | tee build.log
+          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          export ANDROID_SDK_ROOT=$ANDROID_HOME
+          mkdir -p www
+          [ -f www/index.html ] || echo "<h1>Thanaweya Plus</h1>" > www/index.html
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          printf '{"appId":"com.thanaweya.plus","appName":"Thanaweya Plus","webDir":"www"}\n' > capacitor.config.json
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          find . -name "*.apk" -exec cp {} ../Thanaweya-Plus.apk \;
 
       - name: Upload APK
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Thanaweya-Plus-APK
-          path: |
-            Thanaweya-Plus.apk
-            build.log
-          if-no-files-found: ignore
+          path: Thanaweya-Plus.apk
