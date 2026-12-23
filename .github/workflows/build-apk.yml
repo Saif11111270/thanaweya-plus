@@ -31,13 +31,13 @@ jobs:
           {
             cd apk_build
             npm init -y
-            npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+            npm install --no-save --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
             printf '{"appId":"com.thanaweya.plus","appName":"Thanaweya Plus","webDir":"www"}\n' > capacitor.config.json
             npx cap add android
-            npx cap sync android
+            npx cap sync android || npx cap sync android
             cd android
             chmod +x gradlew
-            ./gradlew assembleDebug --no-daemon --stacktrace
+            ./gradlew assembleDebug --no-daemon --offline || ./gradlew assembleDebug --no-daemon
           } 2>&1 | tee build.log
           find apk_build -name "*.apk" -exec cp {} Thanaweya-Plus.apk \;
           cp apk_build/build.log build.log 2>/dev/null || true
