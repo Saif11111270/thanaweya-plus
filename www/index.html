@@ -10,7 +10,7 @@
     :root{
       --bg:#f4f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569;
       --accent:#1d4ed8; --accent-text:#ffffff; --border:#e2e8f0; --soft:#eef2ff;
-      --ok:#15803d; --danger:#b91c1c;
+      --ok:#15803d; --gold:#b45309;
     }
     body.theme-sunset{
       --bg:#fff7ed; --card:#ffffff; --text:#431407; --muted:#9a3412;
@@ -22,12 +22,15 @@
     }
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;transition:background .35s,color .35s}
-    .wrap{max-width:740px;margin:0 auto;display:grid;gap:14px}
+    .wrap{max-width:780px;margin:0 auto;display:grid;gap:14px}
     .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
     .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+    .stat{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:10px;text-align:center}
+    .stat strong{display:block;font-size:18px}
     h1,h2,h3{margin:0}
     .sub{color:var(--muted);font-size:13px;line-height:1.6}
-    button,input{border-radius:12px;border:1px solid var(--border);padding:10px 12px;font-size:14px;background:var(--card);color:var(--text)}
+    button,input,textarea{border-radius:12px;border:1px solid var(--border);padding:10px 12px;font-size:14px;background:var(--card);color:var(--text)}
     button.primary{background:var(--accent);color:var(--accent-text);border:none;font-weight:700;cursor:pointer}
     button.ghost{cursor:pointer}
     .badge{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--text);font-weight:700}
@@ -45,7 +48,7 @@
     .dua{font-size:24px;font-weight:900;color:#fde047;line-height:1.6;margin:12px 0}
     .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
     .modal.open{display:flex}
-    .modal-box{max-width:430px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;text-align:center}
+    .modal-box{max-width:480px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;text-align:center}
     a{color:var(--accent);font-weight:700;text-decoration:none}
   </style>
 </head>
@@ -71,18 +74,24 @@
           <button class="primary" onclick="checkLiveUpdate(true)">تحديث التطبيق</button>
         </div>
       </div>
+      <div class="stats">
+        <div class="stat"><span class="sub">النقاط (XP)</span><strong id="xpVal">0</strong></div>
+        <div class="stat"><span class="sub">المستوى</span><strong id="lvlVal">1</strong></div>
+        <div class="stat"><span class="sub">سلسلة الالتزام</span><strong id="streakVal">1 يوم</strong></div>
+      </div>
       <div class="sub" id="updateStatus" style="margin-top:8px">جاهز — التحديث يجلب أحدث نسخة من GitHub بدون إعادة تثبيت APK.</div>
     </div>
 
     <div class="card">
       <div class="row">
-        <strong>معسكر المذاكرة</strong>
+        <strong>معسكر المذاكرة وبومودورو</strong>
         <span class="badge" id="campBadge">متوقف</span>
       </div>
       <div class="row" style="margin-top:10px">
-        <input id="hoursInput" type="number" min="0.5" max="876000" step="0.5" value="2" style="width:120px" />
+        <input id="hoursInput" type="number" min="0.5" max="876000" step="0.5" value="2" style="width:110px" />
         <button class="primary" onclick="startCamp()">بدء</button>
         <button class="ghost" onclick="pauseCamp()">إيقاف مؤقت</button>
+        <button class="ghost" onclick="setPomodoro()">بومودورو 50د</button>
         <button class="ghost" onclick="resetCamp()">تصفير</button>
       </div>
       <div class="timer" id="timer">02:00:00</div>
@@ -90,13 +99,20 @@
 
     <div class="card">
       <div class="row">
-        <strong>المهام اليومية (شرط فك القفل)</strong>
+        <strong>المهام اليومية ولمّ المتراكم</strong>
         <span class="badge" id="progressText">0%</span>
       </div>
       <div class="bar"><span id="progressBar"></span></div>
       <div class="row" style="margin-top:12px">
         <input id="taskInput" type="text" placeholder="أضف مهمة جديدة..." style="flex:1" />
         <button class="primary" onclick="addTask()">إضافة</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="ghost" onclick="quickPack('كيمياء')">+ كيمياء</button>
+        <button class="ghost" onclick="quickPack('نحو')">+ نحو</button>
+        <button class="ghost" onclick="quickPack('إنجليزي')">+ إنجليزي</button>
+        <button class="ghost" onclick="quickPack('فيزياء')">+ فيزياء</button>
+        <button class="ghost" onclick="openCatchUp()">لمّ المتراكم</button>
       </div>
       <div id="tasksList"></div>
     </div>
@@ -119,13 +135,27 @@
       </div>
       <div id="prayersList"></div>
     </div>
+
+    <div class="card">
+      <div class="row">
+        <strong>مشاركة ونسخ احتياطي</strong>
+        <div class="row">
+          <button class="primary" onclick="shareSummary()">مشاركة ملخص اليوم</button>
+          <button class="ghost" onclick="exportBackup()">تصدير نسخة</button>
+          <button class="ghost" onclick="openImport()">استيراد</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="modal" id="modal" onclick="if(event.target.id==='modal')hideModal()">
     <div class="modal-box">
       <h3 id="modalTitle">تنبيه</h3>
       <p id="modalMsg" class="sub"></p>
-      <button class="primary" onclick="hideModal()">حسناً</button>
+      <textarea id="modalArea" rows="5" style="width:100%;display:none;margin:10px 0"></textarea>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button class="primary" id="modalActionBtn" onclick="hideModal()">حسناً</button>
+      </div>
     </div>
   </div>
 
@@ -150,12 +180,19 @@
       {id:2, text:'مذاكرة الدرس الأول في النحو 📚', done:false},
       {id:3, text:'مذاكرة درس كيمياء 🧪', done:false}
     ];
-    const state = JSON.parse(localStorage.getItem('thanaweya_v2') || 'null') || {
-      remainingSec:7200, running:false, tasks:DEFAULT_TASKS, prayers:{}, attempts:{}
+    const todayKey = new Date().toISOString().slice(0,10);
+    const state = JSON.parse(localStorage.getItem('thanaweya_v3') || 'null') || {
+      remainingSec:7200, running:false, tasks:DEFAULT_TASKS, prayers:{}, attempts:{}, xp:0, streak:1, lastDay:todayKey
     };
-    let timerId = null;
+    if(state.lastDay !== todayKey){
+      const hadProgress = state.tasks.some(t=>t.done);
+      state.streak = hadProgress ? state.streak + 1 : 1;
+      state.lastDay = todayKey;
+      state.prayers = {};
+    }
+    let timerId = null, modalCallback = null;
 
-    function save(){ localStorage.setItem('thanaweya_v2', JSON.stringify(state)); }
+    function save(){ localStorage.setItem('thanaweya_v3', JSON.stringify(state)); }
     function closeSplash(){ document.getElementById('splash').classList.add('hide'); }
 
     function applyAutoTheme(){
@@ -178,11 +215,12 @@
       clearInterval(timerId);
       timerId = setInterval(()=>{
         if(state.running && state.remainingSec > 0){ state.remainingSec--; renderTimer(); save(); }
-        else pauseCamp();
+        else { pauseCamp(); state.xp += 50; renderStats(); save(); }
       }, 1000);
       renderTimer(); save();
     }
     function pauseCamp(){ state.running = false; clearInterval(timerId); renderTimer(); save(); }
+    function setPomodoro(){ pauseCamp(); state.remainingSec = 50*60; renderTimer(); save(); startCamp(); }
     function resetCamp(){
       pauseCamp();
       const hrs = parseFloat(document.getElementById('hoursInput').value) || 2;
@@ -195,18 +233,30 @@
     }
 
     function allTasksDone(){ return state.tasks.length > 0 && state.tasks.every(t=>t.done); }
-    function addTask(){
+    function addTask(custom){
       const inp = document.getElementById('taskInput');
-      const v = inp.value.trim();
+      const v = (custom || inp.value).trim();
       if(!v) return;
-      state.tasks.push({id:Date.now(), text:v, done:false});
-      inp.value = '';
+      state.tasks.push({id:Date.now()+Math.random(), text:v, done:false});
+      if(!custom) inp.value = '';
       renderAll(); save();
     }
-    function toggleTask(id){ const t = state.tasks.find(x=>x.id===id); if(t) t.done = !t.done; renderAll(); save(); }
+    function quickPack(sub){ addTask(`مراجعة وحل أسئلة ${sub} 🎯`); }
+    function toggleTask(id){
+      const t = state.tasks.find(x=>x.id===id);
+      if(!t) return;
+      t.done = !t.done;
+      state.xp = Math.max(0, state.xp + (t.done ? 25 : -25));
+      renderAll(); renderStats(); save();
+    }
     function delTask(id){ state.tasks = state.tasks.filter(x=>x.id!==id); renderAll(); save(); }
 
-    function togglePrayer(id){ state.prayers[id] = !state.prayers[id]; renderPrayers(); save(); }
+    function togglePrayer(id){
+      const next = !state.prayers[id];
+      state.prayers[id] = next;
+      state.xp = Math.max(0, state.xp + (next ? 15 : -15));
+      renderPrayers(); renderStats(); save();
+    }
     function renderPrayers(){
       const box = document.getElementById('prayersList');
       box.innerHTML = '';
@@ -222,12 +272,49 @@
       document.getElementById('prayerBadge').textContent = `${done} / ${PRAYERS.length}`;
     }
 
-    function showModal(title, msg){
+    function renderStats(){
+      document.getElementById('xpVal').textContent = state.xp;
+      document.getElementById('lvlVal').textContent = Math.floor(state.xp / 100) + 1;
+      document.getElementById('streakVal').textContent = `${state.streak} يوم`;
+    }
+
+    function showModal(title, msg, areaVal, cb){
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalMsg').textContent = msg;
+      const area = document.getElementById('modalArea');
+      if(typeof areaVal === 'string'){ area.style.display='block'; area.value = areaVal; }
+      else { area.style.display='none'; }
+      modalCallback = cb || null;
       document.getElementById('modal').classList.add('open');
     }
-    function hideModal(){ document.getElementById('modal').classList.remove('open'); }
+    function hideModal(){
+      const area = document.getElementById('modalArea');
+      const cb = modalCallback;
+      modalCallback = null;
+      document.getElementById('modal').classList.remove('open');
+      if(cb) cb(area.value);
+    }
+
+    function openCatchUp(){
+      showModal('لمّ المتراكم', 'اكتب الدروس المتراكمة (سطر لكل درس) وهنضيفها كمهام اليوم:', 'باب 1 عضوية\nحل شامل نحو\nقطع قراءة Unit 2', val=>{
+        val.split('\n').map(s=>s.trim()).filter(Boolean).forEach(line=>addTask('متراكم: ' + line));
+      });
+    }
+    function exportBackup(){ showModal('تصدير نسخة احتياطية', 'انسخ الكود واحتفظ به:', JSON.stringify(state)); }
+    function openImport(){
+      showModal('استيراد نسخة احتياطية', 'الصق نسخة JSON هنا ثم اضغط حسناً:', '', val=>{
+        try{
+          const parsed = JSON.parse(val);
+          if(Array.isArray(parsed.tasks)){ Object.assign(state, parsed); save(); renderAll(); renderPrayers(); renderStats(); renderTimer(); }
+        }catch(e){}
+      });
+    }
+    function shareSummary(){
+      const done = state.tasks.filter(t=>t.done).length;
+      const txt = `Thanaweya Plus — إنجازي: ${done}/${state.tasks.length} | XP: ${state.xp} | Streak: ${state.streak} يوم\nيارب إبراهيم ينجح في الثانوية ويجيب 95٪`;
+      if(navigator.share) navigator.share({title:'Thanaweya Plus', text:txt}).catch(()=>{});
+      else showModal('ملخص اليوم', txt);
+    }
 
     function renderAll(){
       const list = document.getElementById('tasksList');
@@ -273,9 +360,9 @@
         const res = await fetch(`${RAW_URL}?t=${Date.now()}`, {cache:'no-store'});
         if(!res.ok) throw new Error('HTTP ' + res.status);
         const remoteHtml = await res.text();
-        const localHash = btoa(unescape(encodeURIComponent(document.documentElement.outerHTML.slice(0,800)))).slice(0,16);
-        const remoteHash = btoa(unescape(encodeURIComponent(remoteHtml.slice(0,800)))).slice(0,16);
-        if(remoteHtml.includes('يارب إبراهيم ينجح في الثانوية') && remoteHash !== localHash){
+        const localSig = document.documentElement.outerHTML.length;
+        const remoteSig = remoteHtml.length;
+        if(remoteHtml.includes('يارب إبراهيم ينجح في الثانوية') && remoteSig !== localSig){
           document.open(); document.write(remoteHtml); document.close();
         } else {
           st.textContent = manual ? 'التطبيق على أحدث نسخة متاحة.' : st.textContent;
@@ -287,7 +374,7 @@
 
     applyAutoTheme();
     setInterval(applyAutoTheme, 60000);
-    renderTimer(); renderAll(); renderPrayers();
+    renderTimer(); renderAll(); renderPrayers(); renderStats();
     if(state.running) startCamp();
   </script>
 </body>
