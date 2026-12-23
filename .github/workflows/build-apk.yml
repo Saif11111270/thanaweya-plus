@@ -40,18 +40,15 @@ jobs:
             cd android
             chmod +x gradlew
             ./gradlew assembleDebug --no-daemon --stacktrace
+            find . -name "*.apk" -exec cp {} ../Thanaweya-Plus.apk \;
           } 2>&1 | tee build.log
 
       - name: Upload APK
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Thanaweya-Plus-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Upload Failure Log
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: Thanaweya-Build-Log
-          path: build.log
+          path: |
+            Thanaweya-Plus.apk
+            build.log
+          if-no-files-found: ignore
