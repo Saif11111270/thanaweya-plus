@@ -26,31 +26,43 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Capacitor & Sync Android
+      - name: Build APK with full diagnostics
+        id: build_apk
         run: |
-          set -e
-          [ -f package.json ] || npm init -y
-          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          cat <<'CFG' > capacitor.config.json
+          set -o pipefail
           {
-            "appId": "com.thanaweya.plus",
-            "appName": "Thanaweya Plus",
-            "webDir": "www"
-          }
-          CFG
-          rm -rf android
-          npx cap add android
-          npx cap sync android
-
-      - name: Build Debug APK
-        run: |
-          set -e
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+            echo "=== ENV ==="
+            node -v; npm -v; java -version; echo "ANDROID_HOME=$ANDROID_HOME"
+            ls -la
+            mkdir -p www
+            [ -f www/index.html ] || echo "<h1>Thanaweya Plus</h1>" > www/index.html
+            [ -f package.json ] || npm init -y
+            npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+            cat <<'CFG' > capacitor.config.json
+{
+  "appId": "com.thanaweya.plus",
+  "appName": "Thanaweya Plus",
+  "webDir": "www"
+}
+CFG
+            rm -rf android
+            npx cap add android
+            npx cap sync android
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          } 2>&1 | tee build.log
 
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Thanaweya-Plus-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload Failure Log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thanaweya-Build-Log
+          path: build.log
