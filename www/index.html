@@ -3,31 +3,216 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Thanaweya Plus</title>
   <style>
-    body{background:#0b0b0d;color:#f5d061;font-family:sans-serif;margin:0;padding:24px;text-align:center}
-    .card{border:1px solid #d4af37;border-radius:14px;padding:20px;max-width:480px;margin:20px auto;background:#141310}
-    button{background:#d4af37;color:#0b0b0d;border:0;padding:10px 16px;border-radius:8px;font-weight:700;margin:4px}
+    :root{
+      --bg:#f6f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569;
+      --accent:#1d4ed8; --accent-text:#ffffff; --border:#e2e8f0; --warn:#b45309;
+    }
+    body.dark-gold{
+      --bg:#0b0b0d; --card:#151411; --text:#f8fafc; --muted:#d4af37;
+      --accent:#d4af37; --accent-text:#0b0b0d; --border:#3b3216; --warn:#fbbf24;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
+    .wrap{max-width:680px;margin:0 auto;display:grid;gap:14px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    h1{margin:0;font-size:22px}
+    .sub{color:var(--muted);font-size:13px;margin-top:4px}
+    button,input,select{border-radius:10px;border:1px solid var(--border);padding:10px 12px;font-size:14px;background:var(--card);color:var(--text)}
+    button.primary{background:var(--accent);color:var(--accent-text);border:none;font-weight:700;cursor:pointer}
+    button.ghost{cursor:pointer}
+    .timer{font-size:32px;font-weight:800;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums}
+    .task{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-top:8px}
+    .task label{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+    .task.done{opacity:.6;text-decoration:line-through}
+    .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+    .app-btn{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-weight:600}
+    .badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--border)}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal.open{display:flex}
+    .modal-box{max-width:440px;width:100%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}
+    a{color:var(--accent);font-weight:700;text-decoration:none}
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Thanaweya Plus</h1>
-    <p>Eng. Ibrahim Mohammed</p>
-    <p id="timer">00:00:00</p>
-    <button onclick="start()">بدء</button>
-    <button onclick="pause()">إيقاف</button>
+  <div class="wrap">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h1>Thanaweya Plus</h1>
+          <div class="sub">المطور: <strong>𝑬𝒏𝒈. 𝑰𝒃𝒓𝒂𝒉𝒊𝒎 𝑴𝒐𝒉𝒂𝒎𝒎𝒆𝒅</strong> — <a href="https://vm.tiktok.com/ZS95W5buYmGAF-pkZ6n/" target="_blank" rel="noopener">صفحة TikTok</a></div>
+        </div>
+        <button class="ghost" onclick="toggleTheme()">تبديل الثيم (أبيض / أسود ذهبي)</button>
+      </div>
+      <div class="sub" style="margin-top:10px">
+        انتظروني في بداية شهر 1 الجاي — معسكرات مذاكرة، مهام يومية، ووضع قفل محاكاة حتى إنهاء المهام (متاح كـ PWA للآيفون والأندرويد، وAPK للأندرويد).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <strong>1) معسكر المذاكرة</strong>
+        <span class="badge" id="campStatus">متوقف</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="sub">عدد ساعات المعسكر:</label>
+        <input id="hoursInput" type="number" min="0.5" max="876000" step="0.5" value="2" style="width:120px" />
+        <button class="primary" onclick="startCamp()">بدء المعسكر</button>
+        <button class="ghost" onclick="pauseCamp()">إيقاف مؤقت</button>
+        <button class="ghost" onclick="resetCamp()">تصفير</button>
+      </div>
+      <div class="timer" id="timer">02:00:00</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <strong>2) المهام اليومية (شرط فتح التطبيقات)</strong>
+        <span class="badge" id="taskProgress">0 / 3</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input id="newTask" type="text" placeholder="أضف مهمة جديدة..." style="flex:1" />
+        <button class="primary" onclick="addTask()">إضافة</button>
+      </div>
+      <div id="tasksList"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <strong>3) قفل التطبيقات (محاكاة داخل التطبيق)</strong>
+        <span class="badge" id="lockState">مقفول حتى إنهاء المهام</span>
+      </div>
+      <div class="sub" style="margin-top:6px">
+        ملاحظة: أنظمة iOS وAndroid تمنع تطبيقات الويب/Capacitor من قفل تطبيقات خارجية مباشرة؛ هنا يتم حظر فتحها داخل التطبيق وتسجيل المحاولات لحين إتمام المهام.
+      </div>
+      <div class="apps" id="appsGrid"></div>
+    </div>
   </div>
+
+  <div class="modal" id="lockModal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin-top:0">التطبيق مقفول</h3>
+      <p id="modalBody" class="sub"></p>
+      <button class="primary" onclick="hideModal()">رجوع للمذاكرة</button>
+    </div>
+  </div>
+
   <script>
-    let sec = 0, iv = null;
-    const render = () => {
-      const h = String(Math.floor(sec/3600)).padStart(2,'0');
-      const m = String(Math.floor((sec%3600)/60)).padStart(2,'0');
-      const s = String(sec%60).padStart(2,'0');
-      document.getElementById('timer').textContent = `${h}:${m}:${s}`;
+    const APPS = [
+      {id:'fb', name:'فيسبوك 📘', url:'https://m.facebook.com'},
+      {id:'tt', name:'تيك توك 🎵', url:'https://www.tiktok.com'},
+      {id:'ig', name:'إنستغرام 📸', url:'https://www.instagram.com'},
+      {id:'tg', name:'تليجرام ✈️', url:'https://t.me'}
+    ];
+    const DEFAULT_TASKS = [
+      {id:1, text:'حفظ كلمات Unit 1 📝', done:false},
+      {id:2, text:'مذاكرة الدرس الأول في النحو 📚', done:false},
+      {id:3, text:'مذاكرة درس كيمياء 🧪', done:false}
+    ];
+    const state = JSON.parse(localStorage.getItem('thanaweya_state_v1') || 'null') || {
+      dark:false, remainingSec: 7200, running:false, tasks: DEFAULT_TASKS, attempts:{}
     };
-    const start = () => { if(!iv) iv = setInterval(()=>{ sec++; render(); },1000); };
-    const pause = () => { clearInterval(iv); iv = null; };
+    let iv = null;
+
+    function save(){ localStorage.setItem('thanaweya_state_v1', JSON.stringify(state)); }
+    function toggleTheme(){ state.dark = !state.dark; applyTheme(); save(); }
+    function applyTheme(){ document.body.classList.toggle('dark-gold', !!state.dark); }
+
+    function fmt(sec){
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+      return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    function startCamp(){
+      const h = parseFloat(document.getElementById('hoursInput').value);
+      if(!state.running && state.remainingSec <= 0 && h > 0) state.remainingSec = Math.round(h*3600);
+      state.running = true;
+      clearInterval(iv);
+      iv = setInterval(()=>{
+        if(state.running && state.remainingSec > 0){ state.remainingSec--; renderTimer(); save(); }
+        else if(state.remainingSec <= 0){ pauseCamp(); }
+      }, 1000);
+      renderTimer(); save();
+    }
+    function pauseCamp(){ state.running = false; clearInterval(iv); renderTimer(); save(); }
+    function resetCamp(){
+      pauseCamp();
+      const h = parseFloat(document.getElementById('hoursInput').value) || 2;
+      state.remainingSec = Math.round(h*3600);
+      renderTimer(); save();
+    }
+    function renderTimer(){
+      document.getElementById('timer').textContent = fmt(state.remainingSec);
+      document.getElementById('campStatus').textContent = state.running ? 'جاري المعسكر' : 'متوقف';
+    }
+
+    function addTask(){
+      const inp = document.getElementById('newTask');
+      const text = inp.value.trim();
+      if(!text) return;
+      state.tasks.push({id:Date.now(), text, done:false});
+      inp.value = '';
+      renderTasks(); save();
+    }
+    function toggleTask(id){
+      const t = state.tasks.find(x=>x.id===id);
+      if(t) t.done = !t.done;
+      renderTasks(); renderApps(); save();
+    }
+    function deleteTask(id){
+      state.tasks = state.tasks.filter(x=>x.id!==id);
+      renderTasks(); renderApps(); save();
+    }
+    function allDone(){ return state.tasks.length > 0 && state.tasks.every(t=>t.done); }
+
+    function renderTasks(){
+      const box = document.getElementById('tasksList');
+      box.innerHTML = '';
+      state.tasks.forEach(t=>{
+        const div = document.createElement('div');
+        div.className = 'task' + (t.done?' done':'');
+        div.innerHTML = `<label><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"/><span>${t.text}</span></label><button class="ghost" onclick="deleteTask(${t.id})">حذف</button>`;
+        box.appendChild(div);
+      });
+      const doneCount = state.tasks.filter(t=>t.done).length;
+      document.getElementById('taskProgress').textContent = `${doneCount} / ${state.tasks.length}`;
+      document.getElementById('lockState').textContent = allDone() ? 'مفتوح (تم إتمام المهام)' : 'مقفول حتى إنهاء المهام';
+    }
+
+    function openApp(app){
+      if(!allDone()){
+        state.attempts[app.id] = (state.attempts[app.id]||0) + 1;
+        save(); renderApps();
+        const left = state.tasks.filter(t=>!t.done).length;
+        document.getElementById('modalTitle').textContent = `${app.name} مقفول`;
+        document.getElementById('modalBody').textContent = `لازم تخلص باقي المهام (${left}) الأول. عدد محاولات الفتح: ${state.attempts[app.id]}.`;
+        document.getElementById('lockModal').classList.add('open');
+        return;
+      }
+      window.open(app.url, '_blank', 'noopener');
+    }
+    function hideModal(){ document.getElementById('lockModal').classList.remove('open'); }
+    function closeModal(e){ if(e.target.id==='lockModal') hideModal(); }
+
+    function renderApps(){
+      const grid = document.getElementById('appsGrid');
+      grid.innerHTML = '';
+      APPS.forEach(app=>{
+        const btn = document.createElement('button');
+        btn.className = 'app-btn';
+        const cnt = state.attempts[app.id] || 0;
+        btn.innerHTML = `<span>${app.name}</span><span class="badge">${allDone()?'فتح':'محاولات: '+cnt}</span>`;
+        btn.onclick = ()=>openApp(app);
+        grid.appendChild(btn);
+      });
+    }
+
+    applyTheme(); renderTimer(); renderTasks(); renderApps();
+    if(state.running) startCamp();
   </script>
 </body>
 </html>
