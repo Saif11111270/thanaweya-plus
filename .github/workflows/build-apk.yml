@@ -26,7 +26,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Prepare Capacitor & Android
+      - name: Install Capacitor & Sync Android
         run: |
           set -e
           [ -f package.json ] || npm init -y
@@ -38,7 +38,8 @@ jobs:
             "webDir": "www"
           }
           CFG
-          [ -d android ] || npx cap add android
+          rm -rf android
+          npx cap add android
           npx cap sync android
 
       - name: Build Debug APK
@@ -46,7 +47,7 @@ jobs:
           set -e
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
